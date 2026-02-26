@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>⚡ Energy Makes Things GO! – Lesson C-1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Nunito',sans-serif;background:#1a1a2e;overflow:hidden;width:100vw;height:100vh;}
+
+  /* SLIDE CONTAINER */
+  .slides-wrapper{position:relative;width:100vw;height:100vh;}
+  .slide{position:absolute;top:0;left:0;width:100%;height:100%;display:none;flex-direction:column;justify-content:center;align-items:center;padding:40px;text-align:center;animation:fadeIn 0.4s ease;}
+  .slide.active{display:flex;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  /* NAVIGATION */
+  .nav{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:12px;z-index:100;align-items:center;}
+  .nav button{background:rgba(255,255,255,0.25);border:2px solid rgba(255,255,255,0.6);color:#fff;font-size:22px;width:52px;height:52px;border-radius:50%;cursor:pointer;transition:all 0.2s;backdrop-filter:blur(4px);}
+  .nav button:hover{background:rgba(255,255,255,0.5);transform:scale(1.1);}
+  .slide-counter{color:rgba(255,255,255,0.9);font-size:14px;font-weight:700;background:rgba(0,0,0,0.3);padding:6px 14px;border-radius:20px;letter-spacing:1px;}
+
+  /* BACKGROUNDS */
+  .bg-sun{background:linear-gradient(135deg,#f7971e,#ffd200);}
+  .bg-blue{background:linear-gradient(135deg,#1e3c72,#2a5298);}
+  .bg-purple{background:linear-gradient(135deg,#4a00e0,#8e2de2);}
+  .bg-energy{background:linear-gradient(135deg,#ff6a00,#ee0979);}
+  .bg-green{background:linear-gradient(135deg,#11998e,#38ef7d);}
+  .bg-red{background:linear-gradient(135deg,#c31432,#240b36);}
+  .bg-teal{background:linear-gradient(135deg,#00b4db,#0083b0);}
+  .bg-dark{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);}
+  .bg-orange{background:linear-gradient(135deg,#f7971e,#ee0979);}
+  .bg-forest{background:linear-gradient(135deg,#134e5e,#71b280);}
+  .bg-night{background:linear-gradient(135deg,#1f4037,#99f2c8);}
+  .bg-rose{background:linear-gradient(135deg,#c94b4b,#4b134f);}
+  .bg-sky{background:linear-gradient(135deg,#2980b9,#6dd5fa,#ffffff);}
+  .bg-candy{background:linear-gradient(135deg,#f953c6,#b91d73);}
+  .bg-warm{background:linear-gradient(135deg,#f2994a,#f2c94c);}
+
+  /* TEXT STYLES */
+  h1.title{font-family:'Fredoka One',cursive;font-size:3.2rem;color:#fff;text-shadow:3px 3px 8px rgba(0,0,0,0.4);line-height:1.15;margin-bottom:16px;}
+  h2.subtitle{font-family:'Fredoka One',cursive;font-size:1.6rem;color:rgba(255,255,255,0.9);margin-bottom:10px;}
+  p.tagline{font-size:1.25rem;color:rgba(255,255,255,0.85);font-weight:600;margin-top:10px;}
+  .slide-title{font-family:'Fredoka One',cursive;font-size:2.5rem;color:#fff;text-shadow:2px 2px 6px rgba(0,0,0,0.35);margin-bottom:24px;line-height:1.2;}
+  .slide-text{font-size:1.18rem;color:#fff;line-height:1.7;max-width:780px;}
+  .big-msg{font-family:'Fredoka One',cursive;font-size:1.8rem;color:#fff;background:rgba(0,0,0,0.25);padding:16px 28px;border-radius:16px;margin:16px auto;max-width:760px;box-shadow:0 4px 15px rgba(0,0,0,0.2);}
+
+  /* CARDS */
+  .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:800px;width:100%;margin:0 auto;}
+  .card{background:rgba(255,255,255,0.18);backdrop-filter:blur(6px);border:2px solid rgba(255,255,255,0.35);border-radius:20px;padding:22px 18px;color:#fff;transition:transform 0.2s;}
+  .card:hover{transform:translateY(-4px);}
+  .card .emoji{font-size:2.4rem;display:block;margin-bottom:8px;}
+  .card h3{font-family:'Fredoka One',cursive;font-size:1.35rem;margin-bottom:6px;}
+  .card p{font-size:0.95rem;opacity:0.9;}
+
+  /* VIDEO SECTION */
+  .video-section{display:flex;flex-direction:column;gap:16px;max-width:700px;width:100%;}
+  .video-link{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,0.18);border:2px solid rgba(255,255,255,0.4);border-radius:16px;padding:16px 20px;text-decoration:none;color:#fff;transition:all 0.2s;}
+  .video-link:hover{background:rgba(255,255,255,0.3);transform:translateX(4px);}
+  .play-btn{font-size:2.2rem;flex-shrink:0;}
+  .video-info strong{display:block;font-size:1.05rem;font-weight:800;}
+  .video-info span{font-size:0.88rem;opacity:0.85;}
+
+  /* TABLE */
+  .match-table{border-collapse:separate;border-spacing:0 8px;width:100%;max-width:760px;margin:0 auto;}
+  .match-table td{background:rgba(255,255,255,0.15);border-radius:10px;padding:12px 18px;color:#fff;font-size:1rem;font-weight:600;}
+  .match-table td:first-child{text-align:left;border-right:4px dashed rgba(255,255,255,0.4);}
+  .match-table td:last-child{text-align:center;}
+
+  /* ACTIVITY BOX */
+  .activity-box{background:rgba(255,255,255,0.2);border:3px dashed rgba(255,255,255,0.6);border-radius:20px;padding:20px 28px;max-width:720px;margin:16px auto;}
+  .activity-box h3{font-family:'Fredoka One',cursive;font-size:1.5rem;color:#fff;margin-bottom:8px;}
+  .activity-box p{color:#fff;font-size:1rem;line-height:1.6;}
+
+  /* ENERGY CHAIN */
+  .chain{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px 0;}
+  .chain-item{background:rgba(255,255,255,0.2);border-radius:12px;padding:10px 16px;color:#fff;font-size:1rem;font-weight:700;}
+  .chain-arrow{font-size:1.5rem;color:rgba(255,255,255,0.8);}
+
+  /* LIST */
+  ul.cool-list{list-style:none;max-width:700px;text-align:left;margin:0 auto;}
+  ul.cool-list li{background:rgba(255,255,255,0.15);border-radius:12px;padding:12px 18px;margin:8px 0;color:#fff;font-size:1.05rem;font-weight:600;border-left:5px solid rgba(255,255,255,0.7);}
+
+  /* TRUE/FALSE */
+  .tf-item{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,0.15);border-radius:14px;padding:14px 20px;margin:8px auto;max-width:720px;color:#fff;font-weight:600;font-size:1rem;}
+  .tf-badge{font-size:1.8rem;flex-shrink:0;}
+
+  /* QUIZ */
+  .quiz-item{background:rgba(255,255,255,0.2);border-radius:14px;padding:14px 20px;margin:8px auto;max-width:740px;color:#fff;font-size:1.05rem;font-weight:700;text-align:left;cursor:pointer;transition:all 0.2s;border:2px solid rgba(255,255,255,0.3);}
+  .quiz-item:hover{background:rgba(255,255,255,0.35);}
+  .quiz-item .answer{display:none;font-size:0.9rem;font-weight:600;color:#ffd700;margin-top:8px;}
+  .quiz-item.revealed .answer{display:block;}
+
+  /* VOCAB GRID */
+  .vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:800px;margin:0 auto;}
+  .vocab-card{background:rgba(255,255,255,0.2);border-radius:12px;padding:12px 10px;color:#fff;text-align:center;border:2px solid rgba(255,255,255,0.35);}
+  .vocab-card .v-word{font-family:'Fredoka One',cursive;font-size:1.1rem;display:block;}
+  .vocab-card .v-def{font-size:0.78rem;opacity:0.85;margin-top:4px;}
+
+  /* WARNING */
+  .warning-box{background:rgba(255,50,50,0.25);border:3px solid #ff6b6b;border-radius:20px;padding:24px;max-width:680px;margin:0 auto;}
+  .warning-box p{color:#fff;font-size:1.05rem;font-weight:700;line-height:1.8;}
+
+  /* CELEBRATION */
+  .star-list{list-style:none;max-width:680px;margin:0 auto;text-align:left;}
+  .star-list li{background:rgba(255,255,255,0.2);border-radius:14px;padding:14px 20px;margin:8px 0;color:#fff;font-size:1.05rem;font-weight:700;}
+
+  /* POST VIDEO LIST */
+  .video-playlist{display:flex;flex-direction:column;gap:8px;max-width:780px;width:100%;max-height:62vh;overflow-y:auto;padding-right:6px;}
+  .video-playlist::-webkit-scrollbar{width:6px;}
+  .video-playlist::-webkit-scrollbar-track{background:rgba(255,255,255,0.1);}
+  .video-playlist::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.4);border-radius:3px;}
+  .playlist-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.14);border-radius:12px;padding:12px 16px;text-decoration:none;color:#fff;transition:all 0.2s;border:1px solid rgba(255,255,255,0.25);}
+  .playlist-item:hover{background:rgba(255,255,255,0.28);}
+  .playlist-item .pi-icon{font-size:1.6rem;flex-shrink:0;}
+  .playlist-item .pi-text strong{display:block;font-size:0.95rem;font-weight:800;}
+  .playlist-item .pi-text span{font-size:0.8rem;opacity:0.8;}
+
+  .scroll-note{color:rgba(255,255,255,0.6);font-size:0.8rem;margin-bottom:8px;}
+
+  /* HEAT METHODS */
+  .heat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;max-width:840px;margin:0 auto;}
+  .heat-card{background:rgba(255,255,255,0.18);border-radius:18px;padding:20px 14px;color:#fff;border:2px solid rgba(255,255,255,0.35);}
+  .heat-card .h-icon{font-size:2.8rem;margin-bottom:10px;}
+  .heat-card h3{font-family:'Fredoka One',cursive;font-size:1.3rem;margin-bottom:8px;}
+  .heat-card p{font-size:0.9rem;opacity:0.9;line-height:1.5;}
+
+  /* SUN SLIDE */
+  .sun-chain{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:16px 0;}
+  .sun-item{background:rgba(255,255,255,0.2);border-radius:14px;padding:12px 18px;color:#fff;font-size:1rem;font-weight:700;text-align:center;}
+</style>
+</head>
+<body>
+<div class="slides-wrapper">
+
+<!-- SLIDE 1: TITLE -->
+<div class="slide active bg-sun">
+  <div style="font-size:4rem;margin-bottom:12px">⚡🔥💡🏃⚡</div>
+  <h1 class="title">Energy Makes Things GO!</h1>
+  <h2 class="subtitle">Lesson C-1 – Concepts of Energy I</h2>
+  <p class="tagline">Let's discover what makes EVERYTHING happen! 🌟</p>
+  <div style="margin-top:24px;background:rgba(0,0,0,0.2);border-radius:16px;padding:14px 28px;">
+    <p style="color:#fff;font-size:1rem;font-weight:700">📖 From: Building Foundations of Scientific Understanding (BFSU) · Grade 2</p>
+  </div>
+</div>
+
+<!-- SLIDE 2: BIG QUESTION -->
+<div class="slide bg-blue">
+  <div class="slide-title">🤔 What Makes Things GO?</div>
+  <ul class="cool-list" style="margin-bottom:20px;">
+    <li>🏀 Can a ball roll all by itself?</li>
+    <li>💡 Can a lamp turn on all by itself?</li>
+    <li>🚗 Can a car drive all by itself?</li>
+    <li>🌿 Can a plant grow without sunlight?</li>
+  </ul>
+  <div class="big-msg">❌ The answer is NO!<br/>Things need <strong>ENERGY</strong> to go!</div>
+  <div class="big-msg" style="font-size:1.5rem;background:rgba(255,215,0,0.25);border:2px solid gold;">
+    ⚡ ENERGY = What makes things <strong>WORK, MOVE,</strong> or <strong>CHANGE!</strong>
+  </div>
+</div>
+
+<!-- SLIDE 3: MAGIC VS REALITY -->
+<div class="slide bg-purple">
+  <div class="slide-title">🧙 Magic vs. REAL Science!</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:800px;width:100%;">
+    <div class="card" style="background:rgba(255,100,100,0.2);">
+      <span class="emoji">🪄</span>
+      <h3>In Movies…</h3>
+      <p>A magic wand makes things fly ✨<br/>Harry Potter waves and — WHOOSH!</p>
+    </div>
+    <div class="card" style="background:rgba(100,255,150,0.2);">
+      <span class="emoji">🔬</span>
+      <h3>In REAL Life…</h3>
+      <p>Things need ENERGY!<br/>No magic — just science! 💡</p>
+    </div>
+  </div>
+  <div class="activity-box" style="margin-top:20px;">
+    <h3>🎯 Think About It!</h3>
+    <p>Look around your home right now. Pick ONE thing.<br/>Ask: <em>"What kind of energy makes it go?"</em> 🏠</p>
+  </div>
+</div>
+
+<!-- SLIDE 4: 4 FORMS OF ENERGY -->
+<div class="slide bg-dark">
+  <div class="slide-title">⚡ The 4 Forms of Energy!</div>
+  <div class="card-grid">
+    <div class="card" style="background:rgba(255,80,0,0.35);border-color:#ff6b35;">
+      <span class="emoji">🔥</span>
+      <h3>HEAT ENERGY</h3>
+      <p>Warmth from fire, the sun, your stove, and toasters!</p>
+    </div>
+    <div class="card" style="background:rgba(255,230,0,0.25);border-color:#ffd700;">
+      <span class="emoji">💡</span>
+      <h3>LIGHT ENERGY</h3>
+      <p>From lamps, the sun, candles, and fire!</p>
+    </div>
+    <div class="card" style="background:rgba(0,100,255,0.3);border-color:#4d9fff;">
+      <span class="emoji">⚡</span>
+      <h3>ELECTRICAL ENERGY</h3>
+      <p>Powers your TV, phone, fridge, and computer!</p>
+    </div>
+    <div class="card" style="background:rgba(0,200,80,0.3);border-color:#38ef7d;">
+      <span class="emoji">🏃</span>
+      <h3>MOVEMENT ENERGY</h3>
+      <p>A spinning wheel, flying ball, blowing wind, flowing water!</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: VIDEO BREAK 1 -->
+<div class="slide bg-teal">
+  <div class="slide-title">🎬 Watch Time! What Is Energy?</div>
+  <p class="tagline" style="margin-bottom:20px;">Press play to learn about energy with fun videos!</p>
+  <div class="video-section">
+    <a href="https://www.youtube.com/watch?v=Q0LBegPWzrg" target="_blank" class="video-link">
+      <span class="play-btn">▶️</span>
+      <div class="video-info">
+        <strong>Energy – Dr. Binocs Show (Peekaboo Kidz)</strong>
+        <span>🕒 4 minutes · A classic kids' introduction to energy! Over 4 million views!</span>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=4HdxQhBRDUI" target="_blank" class="video-link">
+      <span class="play-btn">▶️</span>
+      <div class="video-info">
+        <strong>What Is Energy? Types: Light, Heat, Electrical, Wind – Kids Academy</strong>
+        <span>🕒 7 minutes · Perfect Grade 2 overview of all energy types!</span>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=rkZZjM6Oiw8" target="_blank" class="video-link">
+      <span class="play-btn">▶️</span>
+      <div class="video-info">
+        <strong>What is Energy? – Next Generation Science</strong>
+        <span>🕒 3 minutes · NGSS-aligned, clear and simple!</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- SLIDE 6: CARD MATCHING GAME -->
+<div class="slide bg-forest">
+  <div class="slide-title">🃏 The Card Matching Game!</div>
+  <p style="color:#fff;margin-bottom:14px;font-size:1rem;font-weight:600">Match each ACTION to its ENERGY TYPE! 🎯</p>
+  <table class="match-table">
+    <tr><td>🍞 Making a toaster work</td><td>⚡ Electrical Energy</td></tr>
+    <tr><td>🏀 Ball flying through the air</td><td>🏃 Movement Energy</td></tr>
+    <tr><td>🧮 Solar calculator working</td><td>💡 Light Energy</td></tr>
+    <tr><td>💧 Water boiling on stove</td><td>🔥 Heat Energy</td></tr>
+    <tr><td>🚲 Bike moving</td><td>🏃 Movement Energy</td></tr>
+    <tr><td>🌱 Plants growing</td><td>💡 Light Energy</td></tr>
+  </table>
+  <div class="activity-box" style="margin-top:16px;padding:12px 20px;">
+    <p>💡 <strong>Key Insight:</strong> Switches & buttons DON'T make energy — they just let it <em>FLOW</em>!</p>
+  </div>
+</div>
+
+<!-- SLIDE 7: STORED ENERGY -->
+<div class="slide bg-orange">
+  <div class="slide-title">🔋 Stored Energy — Energy in Disguise!</div>
+  <ul class="cool-list">
+    <li>🔋 Batteries <strong>store</strong> electrical energy</li>
+    <li>🪵 Wood &amp; coal store <strong>chemical energy</strong> from the sun</li>
+    <li>⛽ Gasoline stores energy from ancient plants</li>
+    <li>🍎 Food stores energy your body uses to move!</li>
+  </ul>
+  <div class="big-msg" style="margin-top:18px;font-size:1.3rem;">
+    "A switch doesn't MAKE energy — it just lets it FLOW!" 🔌
+  </div>
+  <div class="chain" style="margin-top:16px;">
+    <div class="chain-item">🕯️ Candle Wax</div>
+    <span class="chain-arrow">→</span>
+    <div class="chain-item">🔥 Burning</div>
+    <span class="chain-arrow">→</span>
+    <div class="chain-item">💡 Light + Heat released!</div>
+  </div>
+</div>
+
+<!-- SLIDE 8: SAFETY -->
+<div class="slide bg-red">
+  <div class="slide-title">⚠️ Safety First! Electricity is POWERFUL!</div>
+  <div class="warning-box">
+    <p>🚫 NEVER stick anything into an electrical outlet</p>
+    <p>🚫 NEVER touch fallen power lines outside</p>
+    <p>🚫 NEVER play near electrical boxes or transformers</p>
+    <p>✅ ALWAYS ask a grown-up before touching electrical things</p>
+    <p>✅ ALWAYS stay away from water near electricity</p>
+  </div>
+  <div class="big-msg" style="margin-top:20px;font-size:1.3rem;">
+    ⚡ Electrical energy is incredibly useful — but it can also be very dangerous. Always be careful! 🙏
+  </div>
+</div>
+
+<!-- SLIDE 9: ENERGY CHANGES FORM -->
+<div class="slide bg-energy">
+  <div class="slide-title">🔄 Energy Can Change Form!</div>
+  <p class="tagline" style="margin-bottom:16px;">"Energy doesn't disappear — it just changes into something new!"</p>
+  <div class="chain"><div class="chain-item">⚡ Electricity</div><span class="chain-arrow">→</span><div class="chain-item">💡 Light</div><span class="chain-arrow">+</span><div class="chain-item">🔥 Heat</div><span class="chain-arrow">(lamp!)</span></div>
+  <div class="chain"><div class="chain-item">☀️ Sunlight</div><span class="chain-arrow">→</span><div class="chain-item">⚡ Electricity</div><span class="chain-arrow">(solar panel!)</span></div>
+  <div class="chain"><div class="chain-item">💨 Moving Wind</div><span class="chain-arrow">→</span><div class="chain-item">⚡ Electricity</div><span class="chain-arrow">(wind turbine!)</span></div>
+  <div class="chain"><div class="chain-item">⛽ Fuel</div><span class="chain-arrow">→</span><div class="chain-item">🔥 Burning</div><span class="chain-arrow">→</span><div class="chain-item">🏃 Movement</div><span class="chain-arrow">(car engine!)</span></div>
+  <div class="chain"><div class="chain-item">☀️ Sunlight on Pavement</div><span class="chain-arrow">→</span><div class="chain-item">🔥 Heat!</div></div>
+</div>
+
+<!-- SLIDE 10: VIDEO BREAK 2 -->
+<div class="slide bg-night">
+  <div class="slide-title">🎬 Watch Time! Energy Transformations!</div>
+  <div class="video-section">
+    <a href="https://www.youtube.com/watch?v=5UL_FX5wCH4" target="_blank" class="video-link">
+      <span class="play-btn">▶️</span>
+      <div class="video-info">
+        <strong>Energy Transformations – NGScience (Beginner Level)</strong>
+        <span>🕒 5 minutes · NGSS-aligned, perfect for 2nd graders!</span>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=PKm4ZVNmJyQ" target="_blank" class="video-link">
+      <span class="play-btn">▶️</span>
+      <div class="video-info">
+        <strong>Energy Transformations – NGScience (Intermediate)</strong>
+        <span>🕒 4 minutes · 760,000+ views! Great real-life examples!</span>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=VjeF2gSN0iI" target="_blank" class="video-link">
+      <span class="play-btn">▶️</span>
+      <div class="video-info">
+        <strong>Energy in Action – Fun Song for Grade 1-2! 🎵</strong>
+        <span>🕒 2 minutes · Perfect Grade 1-2 energy song — super catchy!</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- SLIDE 11: DRAW YOUR CHAIN -->
+<div class="slide bg-green">
+  <div class="slide-title">🎨 Draw Your Own Energy Chain!</div>
+  <p style="color:#fff;font-size:1.05rem;font-weight:600;margin-bottom:16px;">Pick one and draw it with arrows! Use crayons or markers! 🖍️</p>
+  <div class="card-grid" style="grid-template-columns:1fr 1fr 1fr;">
+    <div class="card">
+      <span class="emoji">🌞</span>
+      <h3>Chain 1</h3>
+      <p>☀️ Sun → 🌿 Plant → 🍎 Apple → 🏃 YOU running!</p>
+    </div>
+    <div class="card">
+      <span class="emoji">🔆</span>
+      <h3>Chain 2</h3>
+      <p>☀️ Sun → ⚡ Solar Panel → 💡 Lamp → 🏠 Room is bright!</p>
+    </div>
+    <div class="card">
+      <span class="emoji">💨</span>
+      <h3>Chain 3</h3>
+      <p>💨 Wind → 🌀 Windmill → ⚡ Electricity → 📺 TV turns on!</p>
+    </div>
+  </div>
+  <div class="activity-box" style="margin-top:16px;">
+    <h3>💡 Or make up your OWN energy chain!</h3>
+    <p>Start with an energy source and follow where it goes. Use arrows (→) to connect each step!</p>
+  </div>
+</div>
+
+<!-- SLIDE 12: DOWNHILL RULE -->
+<div class="slide bg-rose">
+  <div class="slide-title">⛰️ The "Downhill" Rule!</div>
+  <div class="big-msg">Energy ALWAYS flows from <strong>MORE → LESS</strong><br/>Just like water flows <strong>downhill!</strong> 🌊</div>
+  <ul class="cool-list" style="margin-top:16px;">
+    <li>🌡️ Heat flows from <strong>HOT → COLD</strong> (never backwards!)</li>
+    <li>💡 Light flows <strong>FROM the lamp OUTWARD</strong> (not into it!)</li>
+    <li>⚡ Electricity flows from <strong>HIGH charge → LOW charge</strong></li>
+    <li>🔋 A dead battery can't charge itself — energy only goes downhill!</li>
+  </ul>
+  <div class="big-msg" style="margin-top:12px;font-size:1.2rem;">
+    🏔️ Think of a ski slope — things only go from <strong>TOP → BOTTOM!</strong>
+  </div>
+</div>
+
+<!-- SLIDE 13: TRUE OR FALSE -->
+<div class="slide bg-candy">
+  <div class="slide-title">🤔 True or False? Let's Think!</div>
+  <div style="max-width:760px;width:100%;margin:0 auto;">
+    <div class="tf-item"><span class="tf-badge">✅</span><span>A cold drink left in a warm room eventually warms up. <strong>TRUE!</strong> — Heat flows from warm room into cold drink (downhill!)</span></div>
+    <div class="tf-item"><span class="tf-badge">❌</span><span>Darkness flows OUT of a lamp to brighten the room. <strong>FALSE!</strong> — LIGHT flows outward from the lamp. Darkness isn't a thing!</span></div>
+    <div class="tf-item"><span class="tf-badge">❌</span><span>A dead battery can charge itself overnight. <strong>FALSE!</strong> — Electrical energy flows from high to low, never the other way!</span></div>
+    <div class="tf-item"><span class="tf-badge">✅</span><span>You feel warm standing near a fire. <strong>TRUE!</strong> — Heat radiates outward from the fire (downhill to you!)</span></div>
+  </div>
+</div>
+
+<!-- SLIDE 14: 3 WAYS HEAT TRAVELS -->
+<div class="slide bg-warm">
+  <div class="slide-title">🌡️ 3 Ways Heat Travels!</div>
+  <div class="heat-grid">
+    <div class="heat-card">
+      <div class="h-icon">🔗</div>
+      <h3>CONDUCTION</h3>
+      <p>Heat moves <strong>THROUGH materials</strong>.<br/>Metal spoon in hot soup gets hot! Frying pan handle gets warm!</p>
+    </div>
+    <div class="heat-card">
+      <div class="h-icon">↑</div>
+      <h3>CONVECTION</h3>
+      <p>Heat moves by <strong>RISING</strong>.<br/>Hot air rises to the ceiling! Furnaces warm rooms this way!</p>
+    </div>
+    <div class="heat-card">
+      <div class="h-icon">☀️</div>
+      <h3>RADIATION</h3>
+      <p>Heat travels <strong>THROUGH SPACE</strong>.<br/>The Sun warms us from 93 million miles away! Campfire warmth!</p>
+    </div>
+  </div>
+  <div class="big-msg" style="margin-top:16px;font-size:1.1rem;">
+    🧪 Try it! Hold a metal spoon near (not in!) hot soup. Feel the conduction!
+  </div>
+</div>
+
+<!-- SLIDE 15: VIDEO BREAK 3 -->
+<div class="slide bg-blue">
+  <div class="slide-title">🎬 Watch Time! How Does Heat Travel?</div>
+  <div class="video-section">
+    <a href="https://www.youtube.com/watch?v=Me60Ti0E_rY" target="_blank" class="video-link">
+      <span class="play-btn">▶️</span>
+      <div class="video-info">
+        <strong>Heat Transfer – Conduction, Convection, Radiation – NGScience</strong>
+        <span>🕒 3 minutes · 970,000+ views! Beautiful real-life examples!</span>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=V2NP-aSl1kM" target="_blank" class="video-link">
+      <span class="play-btn">▶️</span>
+      <div class="video-info">
+        <strong>Heat: Conduction, Convection, Radiation – Little School</strong>
+        <span>🕒 3.5 minutes · Fun and simple explanation for kids!</span>
+      </div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=kNZi12OV9Xc" target="_blank" class="video-link">
+      <span class="play-btn">▶️</span>
+      <div class="video-info">
+        <strong>Conduction, Convection &amp; Radiation – Mike Sammartano</strong>
+        <span>🕒 4 minutes · 1.1 million views! Great real-world examples!</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- SLIDE 16: SHADOW EXPERIMENT -->
+<div class="slide bg-dark">
+  <div class="slide-title">🔦 Shadow Science — How Does Light Travel?</div>
+  <p style="color:#fff;font-size:1rem;font-weight:600;margin-bottom:14px;">Get a flashlight and try this now! 🙌</p>
+  <ul class="cool-list" style="margin-bottom:16px;">
+    <li>1️⃣ Shine the flashlight at a wall — light travels in a <strong>STRAIGHT LINE</strong> from the source</li>
+    <li>2️⃣ Put your hand in front — a <strong>SHADOW</strong> forms! Your hand BLOCKS the light!</li>
+    <li>3️⃣ Move your hand closer and farther — see how the shadow changes!</li>
+    <li>4️⃣ Try making animal shadows! 🐦🐰</li>
+  </ul>
+  <div class="big-msg" style="font-size:1.15rem;">
+    💡 <strong>Key Idea:</strong> We see things when light travels from a source → bounces off objects → enters OUR EYES! 👁️<br/>No light in = can't see! That's why we need lights at night!
+  </div>
+</div>
+
+<!-- SLIDE 17: SUN AS ENERGY SOURCE -->
+<div class="slide bg-sky" style="color:#1a1a2e;">
+  <div class="slide-title" style="color:#1a1a2e;">☀️ Where Does ALL Energy Come From?</div>
+  <div class="big-msg" style="background:rgba(0,0,0,0.15);color:#1a1a2e;font-size:1.5rem;">Most of Earth's energy comes from <strong>THE SUN! ☀️</strong></div>
+  <div class="sun-chain">
+    <div class="sun-item" style="background:rgba(255,200,0,0.3);color:#1a1a2e;">☀️ The Sun</div>
+    <span style="font-size:1.5rem;">→</span>
+    <div class="sun-item" style="background:rgba(0,200,0,0.2);color:#1a1a2e;">🌿 Plants</div>
+    <span style="font-size:1.5rem;">→</span>
+    <div class="sun-item" style="background:rgba(255,100,0,0.2);color:#1a1a2e;">🐄 Animals</div>
+    <span style="font-size:1.5rem;">→</span>
+    <div class="sun-item" style="background:rgba(100,100,255,0.2);color:#1a1a2e;">🧑 Us!</div>
+  </div>
+  <ul class="cool-list" style="color:#1a1a2e;">
+    <li style="color:#1a1a2e;border-left-color:#e67e22;">⛽ Coal, oil &amp; gas = ancient STORED solar energy from millions of years ago!</li>
+    <li style="color:#1a1a2e;border-left-color:#e67e22;">🚀 Because heat escapes to cold space, Earth always needs fresh energy from the Sun</li>
+  </ul>
+  <a href="https://www.youtube.com/watch?v=dD0ycPpUyM4" target="_blank" style="margin-top:14px;display:inline-block;background:rgba(0,100,200,0.2);padding:10px 20px;border-radius:12px;color:#1a1a2e;text-decoration:none;font-weight:700;">▶️ Watch: Heat and Light from the Sun – NGScience (2 min)</a>
+</div>
+
+<!-- SLIDE 18: VOCABULARY WALL -->
+<div class="slide bg-purple">
+  <div class="slide-title">📚 Our Energy Word Wall!</div>
+  <div class="vocab-grid">
+    <div class="vocab-card"><span class="v-word">⚡ Energy</span><span class="v-def">What makes things work, move, or change</span></div>
+    <div class="vocab-card"><span class="v-word">🔥 Heat</span><span class="v-def">Thermal energy — warmth from hot things</span></div>
+    <div class="vocab-card"><span class="v-word">💡 Light</span><span class="v-def">Radiant energy we can see</span></div>
+    <div class="vocab-card"><span class="v-word">⚡ Electricity</span><span class="v-def">Energy flowing through wires</span></div>
+    <div class="vocab-card"><span class="v-word">🏃 Movement</span><span class="v-def">Energy of anything that moves</span></div>
+    <div class="vocab-card"><span class="v-word">🔄 Transformation</span><span class="v-def">Energy changing from one form to another</span></div>
+    <div class="vocab-card"><span class="v-word">🔋 Stored Energy</span><span class="v-def">Energy saved in batteries, food, or fuel</span></div>
+    <div class="vocab-card"><span class="v-word">🔗 Conduction</span><span class="v-def">Heat moving through materials</span></div>
+    <div class="vocab-card"><span class="v-word">↑ Convection</span><span class="v-def">Heat rising through air or liquid</span></div>
+    <div class="vocab-card"><span class="v-word">☀️ Radiation</span><span class="v-def">Heat/light traveling through space</span></div>
+    <div class="vocab-card"><span class="v-word">⛰️ Downhill Flow</span><span class="v-def">Energy moves from MORE to LESS</span></div>
+    <div class="vocab-card"><span class="v-word">🌱 Solar Cell</span><span class="v-def">Device that turns light into electricity</span></div>
+  </div>
+</div>
+
+<!-- SLIDE 19: QUIZ TIME -->
+<div class="slide bg-forest">
+  <div class="slide-title">🏆 Quiz Time! (Tap to Reveal Answers!)</div>
+  <div style="max-width:760px;width:100%;margin:0 auto;max-height:62vh;overflow-y:auto;">
+    <div class="quiz-item" onclick="this.classList.toggle('revealed')">
+      1. What is energy?
+      <div class="answer">⚡ Energy is what makes things WORK, MOVE, or CHANGE!</div>
+    </div>
+    <div class="quiz-item" onclick="this.classList.toggle('revealed')">
+      2. Name the 4 forms of energy!
+      <div class="answer">🔥 Heat · 💡 Light · ⚡ Electricity · 🏃 Movement</div>
+    </div>
+    <div class="quiz-item" onclick="this.classList.toggle('revealed')">
+      3. What happens to electrical energy inside a lamp?
+      <div class="answer">⚡ Electricity → 💡 Light + 🔥 Heat! Energy changes form!</div>
+    </div>
+    <div class="quiz-item" onclick="this.classList.toggle('revealed')">
+      4. Name 3 ways heat travels!
+      <div class="answer">🔗 Conduction (through materials) · ↑ Convection (by rising) · ☀️ Radiation (through space)</div>
+    </div>
+    <div class="quiz-item" onclick="this.classList.toggle('revealed')">
+      5. Which direction does energy ALWAYS flow?
+      <div class="answer">⛰️ From MORE to LESS — always "downhill"! Hot to cold, bright to dark!</div>
+    </div>
+    <div class="quiz-item" onclick="this.classList.toggle('revealed')">
+      6. Where does most of Earth's energy come from?
+      <div class="answer">☀️ The SUN! Almost all energy on Earth originally comes from the Sun!</div>
+    </div>
+    <div class="quiz-item" onclick="this.classList.toggle('revealed')">
+      7. What is stored energy? Give 2 examples!
+      <div class="answer">🔋 Energy saved for later use! Examples: batteries, food, wood, gasoline, springs!</div>
+    </div>
+  </div>
+  <p style="color:rgba(255,255,255,0.6);font-size:0.8rem;margin-top:8px;">👆 Tap each question to reveal the answer!</p>
+</div>
+
+<!-- SLIDE 20: POST-WORK VIDEOS -->
+<div class="slide bg-teal">
+  <div class="slide-title">🎬 Your Video Homework Playlist!</div>
+  <p class="scroll-note">📜 Scroll down to see all videos!</p>
+  <div class="video-playlist">
+    <a href="https://www.youtube.com/watch?v=ViXtT8c4z-c" target="_blank" class="playlist-item"><span class="pi-icon">🎬</span><div class="pi-text"><strong>What Are Sources of Energy? – Dr. Binocs Show</strong><span>🕒 5 min · 1.4M views! Great energy sources recap</span></div></a>
+    <a href="https://www.youtube.com/watch?v=PKm4ZVNmJyQ" target="_blank" class="playlist-item"><span class="pi-icon">🔄</span><div class="pi-text"><strong>Energy Transformations – NGScience (Intermediate)</strong><span>🕒 4 min · 760K views! Energy chain examples</span></div></a>
+    <a href="https://www.youtube.com/watch?v=Dx3RpXdJw2k" target="_blank" class="playlist-item"><span class="pi-icon">⚡</span><div class="pi-text"><strong>Electricity for Kids – Learn Bright</strong><span>🕒 14 min · 3.7M views! Deep dive into electricity</span></div></a>
+    <a href="https://www.youtube.com/watch?v=xGKg3TSO4v8" target="_blank" class="playlist-item"><span class="pi-icon">🔥</span><div class="pi-text"><strong>Heat Energy &amp; How We Use It – Turtlediary</strong><span>🕒 7 min · 1.3M views! All about heat energy</span></div></a>
+    <a href="https://www.youtube.com/watch?v=kMJek3u0z6E" target="_blank" class="playlist-item"><span class="pi-icon">🏃</span><div class="pi-text"><strong>Types of Energy – Kinetic, Potential &amp; More! – Miacademy</strong><span>🕒 8 min · Introduces kinetic &amp; potential energy (next steps!)</span></div></a>
+    <a href="https://www.youtube.com/watch?v=kNZi12OV9Xc" target="_blank" class="playlist-item"><span class="pi-icon">🌡️</span><div class="pi-text"><strong>Conduction, Convection &amp; Radiation – Mike Sammartano</strong><span>🕒 4 min · 1.2M views! Excellent heat travel examples</span></div></a>
+    <a href="https://www.youtube.com/watch?v=4E7JrJ98LwE" target="_blank" class="playlist-item"><span class="pi-icon">🎉</span><div class="pi-text"><strong>The Science of Energy – Magic School Bus (Full Episodes!)</strong><span>🕒 72 min · MOVIE NIGHT pick! Super fun energy adventure!</span></div></a>
+    <a href="https://www.youtube.com/watch?v=VjeF2gSN0iI" target="_blank" class="playlist-item"><span class="pi-icon">🎵</span><div class="pi-text"><strong>Energy in Action – Fun Song for Grade 1-2!</strong><span>🕒 2 min · Catchy STEM song specifically for grades 1-2!</span></div></a>
+    <a href="https://www.youtube.com/watch?v=dBgW3totsIQ" target="_blank" class="playlist-item"><span class="pi-icon">♻️</span><div class="pi-text"><strong>Renewable Energy – Magic School Bus Full Episode</strong><span>🕒 25 min · Connects to future lessons on clean energy!</span></div></a>
+    <a href="https://www.youtube.com/watch?v=_F9IC3w8lAQ" target="_blank" class="playlist-item"><span class="pi-icon">🔀</span><div class="pi-text"><strong>Energy Transfer for Kids – GenerationGenius</strong><span>🕒 2 min · 467K views! Quick and clear energy transfer clip</span></div></a>
+  </div>
+</div>
+
+<!-- SLIDE 21: CELEBRATION -->
+<div class="slide bg-sun">
+  <div style="font-size:3rem;margin-bottom:8px">🌟🔬🎉⚡🌟</div>
+  <h1 class="title">You're an Energy Expert!</h1>
+  <ul class="star-list">
+    <li>⭐ Energy has 4 forms: 🔥 Heat · 💡 Light · ⚡ Electricity · 🏃 Movement</li>
+    <li>⭐ Energy can <strong>change form</strong> — but it never disappears!</li>
+    <li>⭐ Energy flows <strong>downhill</strong> — always from MORE to LESS</li>
+    <li>⭐ Heat travels 3 ways: 🔗 Conduction · ↑ Convection · ☀️ Radiation</li>
+    <li>⭐ The <strong>SUN ☀️</strong> is Earth's main energy source!</li>
+  </ul>
+  <div class="big-msg" style="margin-top:18px;font-size:1.6rem;">
+    Amazing work, Scientist! 🎊🔬 Keep exploring!
+  </div>
+</div>
+
+</div><!-- end slides-wrapper -->
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <button onclick="changeSlide(-1)" title="Previous">◀</button>
+  <span class="slide-counter" id="counter">1 / 21</span>
+  <button onclick="changeSlide(1)" title="Next">▶</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+  function showSlide(n){
+    slides[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    document.getElementById('counter').textContent = (current+1) + ' / ' + slides.length;
+  }
+  function changeSlide(dir){showSlide(current+dir);}
+  document.addEventListener('keydown', e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowDown') changeSlide(1);
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') changeSlide(-1);
+  });
+</script>
+</body>
+</html>
